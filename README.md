@@ -1,75 +1,92 @@
 # Task Management System
 
-A fully functional Task Management System built with Django, featuring user authentication, task CRUD operations, filtering, and search functionality.
+A complete Task Management System built with Django. This application provides user authentication, task creation and management, filtering options, and search functionality, all within a clean and responsive user interface.
 
 ## Features
 
 - User Registration, Login, and Logout
-- Create, Read, Update, Delete Tasks
-- Task Filtering (Status, Priority, Due Date)
-- Task Search
-- User-specific Data
-- Responsive Design
-- Professional UI
+- Create, Read, Update, and Delete (CRUD) Tasks
+- Task Filtering by Status, Priority, and Due Date
+- Search Functionality for Tasks
+- User-Specific Task Management
+- Clean, Responsive, and Well-Organized UI
+- Scalable Project Structure Following Django Best Practices
 
-## Setup Instructions
+## Installation and Setup
 
-1. Create virtual environment:
+Follow the steps below to set up the project on your local machine.
+
+### 1. Create and Activate a Virtual Environment
 
 ```bash
 python -m venv venv
-venv\Scripts\activate  # Windows
-source venv/bin/activate  # Mac/Linux
+venv\Scripts\activate       # Windows
+source venv/bin/activate    # Mac/Linux
 ```
 
-Install dependencies:
-
-bash
-pip install -r requirements.txt
-Run migrations:
-
-bash
-python manage.py makemigrations
-python manage.py migrate
-Create superuser (optional):
-
-bash
-python manage.py createsuperuser
-Run development server:
-
-bash
-python manage.py runserver
-Visit http://127.0.0.1:8000/
-
-Usage
-Register a new account or login
-
-Create tasks with title, description, status, priority, and due date
-
-Use filters to organize your tasks
-
-Search through your tasks
-
-Update or delete tasks as needed
-
-text
-
-## Step 7: Run Migrations and Start Server
+### 2. Install Required Dependencies
 
 ```bash
-# Make sure you're in the directory with manage.py
+pip install -r requirements.txt
+```
+
+### 3. Apply Database Migrations
+
+```bash
 python manage.py makemigrations
 python manage.py migrate
-
-# Create superuser (optional)
-python manage.py createsuperuser
-
-# Run the development server
-python manage.py runserver
-Step 8: Access the Application
-Open your browser and go to http://127.0.0.1:8000/
-
-Register a new account
-
-Start creating and managing your tasks!
 ```
+
+### 4. Create a Superuser (Optional)
+
+```bash
+python manage.py createsuperuser
+```
+
+### 5. Run the Development Server
+
+```bash
+python manage.py runserver
+```
+
+### 6. Access the Application
+
+Open your browser and visit:
+
+```
+http://127.0.0.1:8000/
+```
+
+## Usage
+
+- Register a new account or log in with existing credentials
+- Create tasks with title, description, status, priority, and due date
+- Filter tasks based on different criteria
+- Search tasks using keywords
+- Edit or delete tasks as needed
+
+## Project Structure Overview
+
+- `taskmanager/` – Django project configuration and settings
+- `tasks/` – Core application containing models, views, forms, templates, and logic
+- `templates/` – HTML templates used throughout the application
+- `static/` – CSS, JavaScript, and static assets
+
+---
+
+# Credits
+
+Developed by **Md Rakibul Hassan**
+
+CSE Undergraduate | Backend Developer | Robotics & IoT Enthusiast
+
+[LinkedIn](https://www.linkedin.com/in/md-rakibul-hassan-507b00308)
+[GitHub](https://github.com/RR0327)
+
+---
+
+# License
+
+This project is open source and distributed under the MIT License.
+
+---
