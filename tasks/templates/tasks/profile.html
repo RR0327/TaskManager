@@ -1,0 +1,168 @@
+{% extends 'tasks/base.html' %}
+
+{% block title %}My Profile - TaskFlow{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <!-- Profile Header -->
+        <div class="card mb-4">
+            <div class="card-header text-center">
+                <h4 class="mb-0"><i class="fas fa-user-circle me-2"></i>My Profile</h4>
+            </div>
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-md-3 text-center mb-3">
+                        <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center" 
+                             style="width: 80px; height: 80px;">
+                            <i class="fas fa-user fa-2x text-white"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-9">
+                        <h5 class="fw-bold">{{ user.username }}</h5>
+                        <p class="text-muted mb-2">{{ user.email }}</p>
+                        <p class="text-muted mb-0">
+                            <i class="fas fa-calendar-plus me-1"></i>
+                            Member since: {{ user.date_joined|date:"F d, Y" }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Profile Form -->
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h6 class="mb-0"><i class="fas fa-edit me-2"></i>Update Profile</h6>
+                    </div>
+                    <div class="card-body">
+                        <form method="post">
+                            {% csrf_token %}
+                            {% for field in form %}
+                            <div class="mb-3">
+                                <label for="{{ field.id_for_label }}" class="form-label fw-semibold">
+                                    {% if field.name == 'username' %}<i class="fas fa-user me-1"></i>
+                                    {% elif field.name == 'email' %}<i class="fas fa-envelope me-1"></i>
+                                    {% elif field.name == 'first_name' %}<i class="fas fa-signature me-1"></i>
+                                    {% elif field.name == 'last_name' %}<i class="fas fa-signature me-1"></i>
+                                    {% endif %}
+                                    {{ field.label }}
+                                </label>
+                                {{ field }}
+                                {% if field.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in field.errors %}
+                                    <i class="fas fa-exclamation-circle me-1"></i>{{ error }}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                            {% endfor %}
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-save me-2"></i>Update Profile
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h6 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Task Statistics</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-6 mb-3">
+                                <div class="p-3 bg-primary bg-opacity-10 rounded">
+                                    <div class="h4 fw-bold text-primary mb-1">{{ stats.total_tasks }}</div>
+                                    <small class="text-muted">Total Tasks</small>
+                                </div>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <div class="p-3 bg-success bg-opacity-10 rounded">
+                                    <div class="h4 fw-bold text-success mb-1">{{ stats.completed_tasks }}</div>
+                                    <small class="text-muted">Completed</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="p-3 bg-warning bg-opacity-10 rounded">
+                                    <div class="h4 fw-bold text-warning mb-1">{{ stats.pending_tasks }}</div>
+                                    <small class="text-muted">Pending</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="p-3 bg-danger bg-opacity-10 rounded">
+                                    <div class="h4 fw-bold text-danger mb-1">{{ stats.overdue_tasks }}</div>
+                                    <small class="text-muted">Overdue</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Progress Chart -->
+                        <div class="mt-4">
+                            <div class="d-flex justify-content-between mb-2">
+                                <small class="text-muted">Completion Progress</small>
+                                <small class="text-muted">
+                                    {% if stats.total_tasks > 0 %}
+                                    {{ stats.completed_tasks }}/{{ stats.total_tasks }} ({{ stats.completion_rate|floatformat:0 }}%)
+                                    {% else %}
+                                    0/0 (0%)
+                                    {% endif %}
+                                </small>
+                            </div>
+                            <div class="progress" style="height: 8px;">
+                                <div class="progress-bar bg-success" 
+                                     role="progressbar" 
+                                     style="width: {% if stats.total_tasks > 0 %}{{ stats.completion_rate }}{% else %}0{% endif %}%"
+                                     aria-valuenow="{% if stats.total_tasks > 0 %}{{ stats.completion_rate }}{% else %}0{% endif %}" 
+                                     aria-valuemin="0" 
+                                     aria-valuemax="100">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="card">
+            <div class="card-header">
+                <h6 class="mb-0"><i class="fas fa-bolt me-2"></i>Quick Actions</h6>
+            </div>
+            <div class="card-body">
+                <div class="row g-2">
+                    <div class="col-md-4">
+                        <a href="{% url 'task_create' %}" class="btn btn-outline-primary w-100">
+                            <i class="fas fa-plus me-2"></i>New Task
+                        </a>
+                    </div>
+                    <div class="col-md-4">
+                        <a href="{% url 'task_list' %}" class="btn btn-outline-secondary w-100">
+                            <i class="fas fa-tasks me-2"></i>View All Tasks
+                        </a>
+                    </div>
+                    <div class="col-md-4">
+                        <a href="{% url 'task_list' %}?due_date=overdue" class="btn btn-outline-danger w-100">
+                            <i class="fas fa-exclamation-triangle me-2"></i>View Overdue
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const inputs = document.querySelectorAll('input');
+        inputs.forEach(input => {
+            input.classList.add('form-control');
+        });
+    });
+</script>
+{% endblock %}
