@@ -48,8 +48,7 @@
                                         <span class="{% if task.is_overdue %}text-danger fw-bold{% elif task.is_due_today %}text-warning fw-bold{% endif %}">
                                             {{ task.due_date }}
                                             {% if task.is_overdue %}
-                                            <br><small class="text-danger">(Overdue by {{ task.days_until_due|abs }} days)</small>
-                                            {% elif task.is_due_today %}
+<br><small class="text-danger">(Overdue by {{ task.days_until_due|add:"0"|stringformat:"+d"|slice:"1:" }} days)</small>                                            {% elif task.is_due_today %}
                                             <br><small class="text-warning">(Due today)</small>
                                             {% elif task.days_until_due > 0 %}
                                             <br><small class="text-muted">(in {{ task.days_until_due }} days)</small>

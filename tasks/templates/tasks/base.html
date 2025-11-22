@@ -14,7 +14,7 @@
             --info: #4895ef;
             --warning: #f72585;
             --light: #f8f9fa;
-            --dark: #212529;
+            --dark: #000000;
             --gradient: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
             --gradient-success: linear-gradient(135deg, #06d6a0 0%, #049a6b 100%);
             --gradient-warning: linear-gradient(135deg, #ffd166 0%, #f4a261 100%);
@@ -70,6 +70,16 @@
             border: none;
             padding: 1.25rem;
             font-weight: 600;
+        }
+
+        .card-body {
+    flex: 1 1 auto;
+    padding: var(--bs-card-spacer-y) var(--bs-card-spacer-x);
+    color: black ;
+}
+
+        .card-body h5, .card-body h6 {
+            color: #000 !important;
         }
 
         .btn-primary {
